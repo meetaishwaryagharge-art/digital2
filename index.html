@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — Digital Marketing Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8D5A3;
+  --gold-dim:#7A6330;
+  --ink:#0A0A08;
+  --cream:#F5F2EA;
+  --cream-mid:#EAE5D8;
+  --off-white:#FDFCF8;
+  --muted:#6B6456;
+  --accent:#1A1A14;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'Space Mono',monospace;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(10,10,8,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15)}
+.nav-logo{font-family:var(--mono);font-size:18px;letter-spacing:0.08em;color:var(--gold);cursor:pointer}
+.nav-logo span{color:var(--cream);opacity:0.5}
+.nav-menu-btn{background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gold);width:44px;height:44px;border-radius:4px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.nav-menu-btn:hover{background:rgba(201,168,76,0.1)}
+.nav-desktop{display:none}
+@media(min-width:768px){
+  .nav-desktop{display:flex;gap:32px;align-items:center}
+  .nav-menu-btn{display:none}
+  .nav-link{background:none;border:none;color:var(--cream);opacity:0.6;font-family:var(--sans);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;padding:4px 0}
+  .nav-link:hover,.nav-link.active{opacity:1;color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--ink);padding:10px 22px;border:none;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .nav-cta:hover{background:var(--gold-light)}
+}
+
+/* MOBILE DRAWER */
+.drawer{position:fixed;top:0;right:-100%;width:80%;max-width:300px;height:100vh;background:var(--accent);z-index:1000;transition:right 0.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:80px 32px 40px}
+.drawer.open{right:0}
+.drawer-link{background:none;border:none;color:var(--cream);font-family:var(--sans);font-size:16px;text-align:left;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.07);cursor:pointer;width:100%;transition:color 0.2s}
+.drawer-link:hover,.drawer-link.active{color:var(--gold)}
+.drawer-cta{margin-top:32px;background:var(--gold);color:var(--ink);padding:14px;border:none;font-family:var(--sans);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;width:100%}
+.drawer-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.overlay.show{opacity:1;pointer-events:all}
+
+/* PAGE SYSTEM */
+.page{display:none;padding-top:var(--nav-h)}
+.page.active{display:block}
+
+/* SECTION SPACING */
+.section{padding:80px 24px}
+@media(min-width:768px){.section{padding:100px 48px}}
+@media(min-width:1100px){.section{padding:120px 80px;max-width:1280px;margin:0 auto}}
+
+/* TYPOGRAPHY */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold)}
+h1.display{font-family:var(--serif);font-size:clamp(52px,12vw,110px);font-weight:300;line-height:0.92;letter-spacing:-0.02em;color:var(--cream)}
+h1.display em{font-style:italic;color:var(--gold)}
+h2.section-title{font-family:var(--serif);font-size:clamp(36px,6vw,64px);font-weight:300;line-height:1;letter-spacing:-0.01em;color:var(--cream);margin-bottom:24px}
+h2.section-title em{font-style:italic;color:var(--gold)}
+h3.card-title{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--cream);margin-bottom:8px}
+p.lead{font-size:17px;color:var(--cream);opacity:0.7;max-width:560px;line-height:1.75}
+p.body{font-size:15px;color:var(--cream);opacity:0.6;line-height:1.8}
+
+/* BUTTONS */
+.btn-gold{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);padding:14px 28px;border:none;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
+.btn-gold:hover{background:var(--gold-light);gap:16px}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:none;color:var(--cream);padding:14px 28px;border:1px solid rgba(201,168,76,0.4);font-family:var(--sans);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);gap:16px}
+
+/* DIVIDER */
+.gold-line{width:64px;height:1px;background:var(--gold);margin:32px 0}
+
+/* TAG */
+.tag{display:inline-block;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;padding:5px 12px}
+
+
+/* ===================== HOME PAGE ===================== */
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);pointer-events:none}
+.hero-noise{position:absolute;inset:0;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:120px 24px 80px;width:100%;max-width:1280px;margin:0 auto}
+@media(min-width:768px){.hero-inner{padding:120px 48px 80px}}
+.hero-counter{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.2em;margin-bottom:48px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.1);margin-top:80px;border:1px solid rgba(201,168,76,0.1)}
+.hero-stat{padding:24px;background:rgba(10,10,8,0.9)}
+.hero-stat-num{font-family:var(--serif);font-size:36px;color:var(--gold);font-weight:300}
+.hero-stat-label{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+@media(min-width:768px){.hero-stats{grid-template-columns:repeat(3,1fr)}}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);padding:20px 0;overflow:hidden;background:rgba(201,168,76,0.02)}
+.marquee-track{display:flex;gap:64px;animation:marquee 20s linear infinite;white-space:nowrap}
+.marquee-item{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;flex-shrink:0}
+.marquee-sep{color:var(--gold)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES GRID */
+.services-grid{display:grid;gap:1px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.08)}
+.service-card{background:var(--ink);padding:40px 32px;transition:background 0.3s;cursor:pointer}
+.service-card:hover{background:rgba(201,168,76,0.04)}
+.service-num{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:20px;opacity:0.6}
+.service-icon{width:48px;height:48px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:22px}
+@media(min-width:600px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* FEATURE SPLIT */
+.split{display:grid;gap:64px;align-items:center}
+.split-visual{background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.split-chart{display:flex;align-items:flex-end;gap:12px;height:180px;padding:32px}
+.bar{width:32px;border-radius:2px 2px 0 0;background:var(--gold);opacity:0.4;transition:height 0.5s}
+.bar.hi{opacity:1}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+
+/* PROCESS */
+.process-list{counter-reset:proc}
+.process-item{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:32px 0;border-bottom:1px solid rgba(201,168,76,0.08);counter-increment:proc}
+.proc-num{font-family:var(--serif);font-size:48px;font-weight:300;color:var(--gold);opacity:0.25;line-height:1}
+
+/* TESTIMONIAL */
+.testimonial-grid{display:grid;gap:24px}
+.testimonial-card{background:rgba(255,255,255,0.02);border:1px solid rgba(201,168,76,0.1);padding:32px;position:relative}
+.testimonial-card::before{content:'"';font-family:var(--serif);font-size:80px;color:var(--gold);opacity:0.15;position:absolute;top:16px;left:24px;line-height:1}
+.testi-text{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--cream);opacity:0.85;line-height:1.6;margin-bottom:24px}
+.testi-author{font-size:13px;color:var(--gold)}
+.testi-role{font-size:12px;color:var(--muted);margin-top:2px}
+@media(min-width:768px){.testimonial-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.02));border:1px solid rgba(201,168,76,0.2);padding:64px 32px;text-align:center}
+
+/* ===================== WORK PAGE ===================== */
+.work-grid{display:grid;gap:2px;background:rgba(201,168,76,0.06)}
+.work-item{background:var(--ink);overflow:hidden;cursor:pointer;position:relative;group:true}
+.work-thumb{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:60px;font-weight:300;position:relative;overflow:hidden;transition:transform 0.5s}
+.work-item:hover .work-thumb{transform:scale(1.03)}
+.work-info{padding:24px}
+.work-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.work-result{font-family:var(--mono);font-size:13px;color:var(--gold);margin-top:16px}
+@media(min-width:700px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===================== ABOUT PAGE ===================== */
+.team-grid{display:grid;gap:24px}
+.team-card{border:1px solid rgba(201,168,76,0.1);overflow:hidden}
+.team-photo{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:48px;font-weight:300;background:rgba(201,168,76,0.04)}
+.team-info{padding:24px}
+.team-role{font-size:12px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-family:var(--mono)}
+.values-grid{display:grid;gap:16px}
+.value-item{display:flex;gap:20px;padding:24px;border:1px solid rgba(201,168,76,0.08)}
+.value-num{font-family:var(--serif);font-size:32px;color:var(--gold);opacity:0.3;font-weight:300;flex-shrink:0;line-height:1}
+@media(min-width:600px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.team-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:600px){.values-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* MILESTONES */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(201,168,76,0.2)}
+.tl-item{position:relative;padding:0 0 40px 32px}
+.tl-item::before{content:'';position:absolute;left:-5px;top:6px;width:10px;height:10px;border:1px solid var(--gold);background:var(--ink);border-radius:50%}
+.tl-year{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.15em;margin-bottom:8px}
+
+/* ===================== SERVICES PAGE ===================== */
+.service-detail{border:1px solid rgba(201,168,76,0.1);padding:40px;margin-bottom:2px;cursor:pointer;transition:background 0.3s}
+.service-detail:hover{background:rgba(201,168,76,0.03)}
+.service-detail-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.service-body{display:none;padding-top:24px;border-top:1px solid rgba(201,168,76,0.08);margin-top:24px}
+.service-body.open{display:block}
+.service-features{list-style:none;display:grid;gap:8px;margin-top:16px}
+.service-features li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--cream);opacity:0.7}
+.service-features li::before{content:'→';color:var(--gold);font-family:var(--mono);font-size:12px;flex-shrink:0}
+.pricing-grid{display:grid;gap:2px;background:rgba(201,168,76,0.06)}
+.pricing-card{background:var(--ink);padding:40px 32px}
+.pricing-card.featured{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25)}
+.price{font-family:var(--serif);font-size:52px;font-weight:300;color:var(--gold);line-height:1}
+.price sup{font-size:24px;vertical-align:top;margin-top:12px;display:inline-block}
+.price-period{font-size:13px;color:var(--muted);margin-top:4px}
+@media(min-width:700px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===================== CONTACT PAGE ===================== */
+.contact-split{display:grid;gap:64px}
+.form-group{margin-bottom:24px}
+.form-label{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+.form-input{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:14px 16px;font-family:var(--sans);font-size:15px;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:rgba(245,242,234,0.3)}
+.form-select{width:100%;background:rgba(10,10,8,0.9);border:1px solid rgba(201,168,76,0.2);color:var(--cream);padding:14px 16px;font-family:var(--sans);font-size:15px;outline:none;cursor:pointer;appearance:none;transition:border-color 0.2s}
+.form-select:focus{border-color:var(--gold)}
+.form-select option{background:var(--ink)}
+.form-textarea{resize:vertical;min-height:140px}
+.contact-info-item{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid rgba(201,168,76,0.08)}
+.contact-info-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;flex-shrink:0}
+@media(min-width:900px){.contact-split{grid-template-columns:1fr 1fr}}
+
+/* FOOTER */
+footer{background:var(--accent);border-top:1px solid rgba(201,168,76,0.12);padding:64px 24px 40px}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-top{display:grid;gap:48px;margin-bottom:64px}
+.footer-brand{font-family:var(--mono);font-size:20px;color:var(--gold);margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-link{background:none;border:none;color:var(--cream);opacity:0.5;font-family:var(--sans);font-size:14px;text-align:left;cursor:pointer;transition:opacity 0.2s;padding:0}
+.footer-link:hover{opacity:1;color:var(--gold)}
+.footer-bottom{display:flex;flex-direction:column;gap:12px;padding-top:32px;border-top:1px solid rgba(201,168,76,0.08)}
+.footer-copy{font-size:12px;color:var(--muted)}
+@media(min-width:700px){.footer-top{grid-template-columns:2fr 1fr 1fr 1fr}}
+@media(min-width:700px){.footer-bottom{flex-direction:row;justify-content:space-between}}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.page.active .hero-inner{animation:fadeUp 0.8s ease both}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+
+/* CASE STUDY MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--accent);border:1px solid rgba(201,168,76,0.2);max-width:700px;width:100%;padding:48px 32px;position:relative;margin:auto}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer;opacity:0.5;transition:opacity 0.2s}
+.modal-close:hover{opacity:1}
+
+/* STATS BAR ANIM */
+.stat-bar{height:4px;background:rgba(201,168,76,0.15);margin-top:8px;overflow:hidden}
+.stat-fill{height:100%;background:var(--gold);width:0%;transition:width 1.5s ease}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goTo('home')">NEXUS<span>.CO</span></div>
+  <div class="nav-desktop">
+    <button class="nav-link" onclick="goTo('home')">Home</button>
+    <button class="nav-link" onclick="goTo('services')">Services</button>
+    <button class="nav-link" onclick="goTo('work')">Work</button>
+    <button class="nav-link" onclick="goTo('about')">About</button>
+    <button class="nav-link" onclick="goTo('contact')">Contact</button>
+    <button class="nav-cta" onclick="goTo('contact')">Start a Project →</button>
+  </div>
+  <button class="nav-menu-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <button class="drawer-link" onclick="navTo('home')">Home</button>
+  <button class="drawer-link" onclick="navTo('services')">Services</button>
+  <button class="drawer-link" onclick="navTo('work')">Work</button>
+  <button class="drawer-link" onclick="navTo('about')">About</button>
+  <button class="drawer-link" onclick="navTo('contact')">Contact</button>
+  <button class="drawer-cta" onclick="navTo('contact')">Start a Project →</button>
+</div>
+
+<!-- ===================== PAGE: HOME ===================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-inner">
+      <div class="hero-counter">Agency est. 2016 — Mumbai & Dubai</div>
+      <div class="eyebrow" style="margin-bottom:32px">Award-winning digital agency</div>
+      <h1 class="display">We craft<br/><em>brands</em><br/>that move<br/>markets.</h1>
+      <div style="display:flex;gap:16px;margin-top:48px;flex-wrap:wrap">
+        <button class="btn-gold" onclick="goTo('work')">View Our Work →</button>
+        <button class="btn-outline" onclick="goTo('contact')">Let's Talk</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">340+</div>
+          <div class="hero-stat-label">Campaigns</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">12×</div>
+          <div class="hero-stat-label">Avg. ROI</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Retention</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item">Brand Strategy</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Performance Marketing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">SEO & Authority</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Paid Media</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Brand Strategy</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Performance Marketing</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Content Creation</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">SEO & Authority</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Paid Media</span><span class="marquee-item marquee-sep">✦</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-item marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section">
+    <div class="eyebrow reveal">What we do</div>
+    <h2 class="section-title reveal">Full-spectrum<br/><em>digital power.</em></h2>
+    <div class="gold-line reveal"></div>
+    <div class="services-grid reveal" style="margin-top:48px">
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">01</div>
+        <div class="service-icon">⚡</div>
+        <h3 class="card-title">Performance Marketing</h3>
+        <p class="body">Data-driven campaigns that convert. Google, Meta, Programmatic — every rupee optimized.</p>
+      </div>
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">02</div>
+        <div class="service-icon">✦</div>
+        <h3 class="card-title">Brand Strategy</h3>
+        <p class="body">Identity, positioning, and narrative that make your brand irreplaceable in the market.</p>
+      </div>
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">03</div>
+        <div class="service-icon">◉</div>
+        <h3 class="card-title">SEO & Content</h3>
+        <p class="body">Authority building through editorial excellence and technical precision at scale.</p>
+      </div>
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">04</div>
+        <div class="service-icon">◈</div>
+        <h3 class="card-title">Social & Influence</h3>
+        <p class="body">Platform mastery and creator partnerships that build communities, not just followers.</p>
+      </div>
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">05</div>
+        <div class="service-icon">▲</div>
+        <h3 class="card-title">Marketing Automation</h3>
+        <p class="body">CRM, email sequences, and funnel architecture that nurture and convert while you sleep.</p>
+      </div>
+      <div class="service-card" onclick="goTo('services')">
+        <div class="service-num">06</div>
+        <div class="service-icon">⬡</div>
+        <h3 class="card-title">Analytics & Intelligence</h3>
+        <p class="body">Custom dashboards, attribution modelling, and insight-driven growth strategies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE SPLIT -->
+  <section class="section" style="background:rgba(201,168,76,0.02);border-top:1px solid rgba(201,168,76,0.08);border-bottom:1px solid rgba(201,168,76,0.08)">
+    <div class="split">
+      <div>
+        <div class="eyebrow reveal">Our philosophy</div>
+        <h2 class="section-title reveal">Results are the<br/><em>only metric.</em></h2>
+        <p class="lead reveal" style="margin-bottom:32px">We don't celebrate impressions or vanity metrics. Every strategy is anchored to revenue, retention, and real business growth.</p>
+        <p class="body reveal">Our integrated approach blends creative intuition with rigorous data analysis. We build marketing ecosystems that compound over time — where each channel amplifies the others.</p>
+        <div class="gold-line reveal"></div>
+        <button class="btn-gold reveal" onclick="goTo('about')">Our Approach →</button>
+      </div>
+      <div class="split-visual reveal">
+        <div style="padding:32px;width:100%">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.15em;margin-bottom:24px">CAMPAIGN PERFORMANCE</div>
+          <div class="split-chart" id="bars">
+            <div class="bar" style="height:60px" data-h="60"></div>
+            <div class="bar" style="height:90px" data-h="90"></div>
+            <div class="bar" style="height:75px" data-h="75"></div>
+            <div class="bar" style="height:110px" data-h="110"></div>
+            <div class="bar hi" style="height:145px" data-h="145"></div>
+            <div class="bar" style="height:130px" data-h="130"></div>
+            <div class="bar hi" style="height:160px" data-h="160"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:0 32px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.1em">
+            <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Q1</span><span>Q2</span><span>Q3</span>
+          </div>
+          <div style="margin-top:24px;padding:0 32px">
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span style="color:var(--muted)">Revenue Growth</span>
+              <span style="color:var(--gold);font-family:var(--mono)">+340%</span>
+            </div>
+            <div class="stat-bar"><div class="stat-fill" id="sfill1" style="width:85%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK PREVIEW -->
+  <section class="section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:48px">
+      <div>
+        <div class="eyebrow reveal">Selected work</div>
+        <h2 class="section-title reveal" style="margin-bottom:0">Recent<br/><em>case studies.</em></h2>
+      </div>
+      <button class="btn-outline reveal" onclick="goTo('work')">All Projects →</button>
+    </div>
+    <div class="work-grid reveal" style="grid-template-columns:1fr">
+      <div class="work-item" onclick="openCase(0)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A160D,#2A2010);color:var(--gold)">AURA</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">Brand Strategy</span><span class="tag">Performance</span></div>
+          <h3 class="card-title">Aura Luxury Skincare</h3>
+          <p class="body">Full rebrand and digital launch that captured ₹12 Cr in first-quarter revenue.</p>
+          <div class="work-result">↑ 840% organic reach · ₹12Cr Q1 revenue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" style="background:rgba(255,255,255,0.01);border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="eyebrow reveal">Client voices</div>
+    <h2 class="section-title reveal">Trusted by<br/><em>market leaders.</em></h2>
+    <div class="testimonial-grid reveal" style="margin-top:48px">
+      <div class="testimonial-card">
+        <p class="testi-text">"Nexus didn't just run our campaigns — they rebuilt how we think about marketing. The results were extraordinary."</p>
+        <div class="testi-author">Priya Sharma</div>
+        <div class="testi-role">CMO, Aura Skincare</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testi-text">"In six months they tripled our qualified leads. The team operates at a different level than any agency we'd worked with."</p>
+        <div class="testi-author">Rajan Mehta</div>
+        <div class="testi-role">CEO, Vertex Technologies</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testi-text">"Our social presence went from invisible to industry-defining. Nexus understood our brand better than we did."</p>
+        <div class="testi-author">Zara Ahmed</div>
+        <div class="testi-role">Founder, Saffron & Co.</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testi-text">"The ROI data speaks for itself. But what I value most is their strategic honesty — they tell us what we need to hear."</p>
+        <div class="testi-author">Vikram Nair</div>
+        <div class="testi-role">Director, Kiran Hospitality</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section">
+    <div class="cta-band reveal">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:16px">Ready to grow?</div>
+      <h2 class="section-title" style="text-align:center;max-width:600px;margin:0 auto 32px">Let's build something<br/><em>remarkable together.</em></h2>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-gold" onclick="goTo('contact')">Start Your Project →</button>
+        <button class="btn-outline" onclick="goTo('services')">Explore Services</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== PAGE: SERVICES ===================== -->
+<div class="page" id="page-services">
+  <section class="section" style="padding-top:100px">
+    <div class="eyebrow reveal">What we offer</div>
+    <h1 class="display reveal" style="font-size:clamp(40px,8vw,80px)">Our<br/><em>services.</em></h1>
+    <p class="lead reveal" style="margin-top:24px;max-width:500px">Every engagement is bespoke. We combine world-class strategy with relentless execution to deliver measurable market advantage.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="reveal">
+      <div class="service-detail" onclick="toggleService(this)">
+        <div class="service-detail-header">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">01</div>
+            <h3 class="card-title" style="font-size:28px">Performance Marketing</h3>
+          </div>
+          <div style="color:var(--gold);font-size:24px;flex-shrink:0">+</div>
+        </div>
+        <div class="service-body">
+          <p class="body" style="margin-bottom:20px">Revenue-first paid media across every major platform. We manage ₹10L–₹5Cr+ monthly ad spends with precision bidding, creative testing, and continuous optimisation.</p>
+          <ul class="service-features">
+            <li>Google Search, Shopping & Display</li>
+            <li>Meta (Facebook & Instagram) Ads</li>
+            <li>Programmatic & DSP Campaigns</li>
+            <li>YouTube & Connected TV</li>
+            <li>Conversion Rate Optimisation</li>
+            <li>Attribution Modelling & Reporting</li>
+          </ul>
+          <div style="margin-top:24px;padding:20px;background:rgba(201,168,76,0.05);border-left:3px solid var(--gold)">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--gold)">TYPICAL OUTCOME</div>
+            <div style="font-family:var(--serif);font-size:22px;color:var(--cream);margin-top:4px">3–8× ROAS within 90 days</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-detail" onclick="toggleService(this)">
+        <div class="service-detail-header">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">02</div>
+            <h3 class="card-title" style="font-size:28px">Brand Strategy & Identity</h3>
+          </div>
+          <div style="color:var(--gold);font-size:24px;flex-shrink:0">+</div>
+        </div>
+        <div class="service-body">
+          <p class="body" style="margin-bottom:20px">We build brands that endure. From positioning workshops to visual identity systems, we create the foundation that all great marketing stands on.</p>
+          <ul class="service-features">
+            <li>Brand Discovery & Positioning</li>
+            <li>Visual Identity & Design Systems</li>
+            <li>Brand Voice & Messaging Architecture</li>
+            <li>Competitive Landscape Analysis</li>
+            <li>Brand Guidelines & Asset Library</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" onclick="toggleService(this)">
+        <div class="service-detail-header">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">03</div>
+            <h3 class="card-title" style="font-size:28px">SEO & Content Marketing</h3>
+          </div>
+          <div style="color:var(--gold);font-size:24px;flex-shrink:0">+</div>
+        </div>
+        <div class="service-body">
+          <p class="body" style="margin-bottom:20px">Organic growth that compounds. Technical SEO, editorial content, and link-building that establishes your brand as the definitive authority in your category.</p>
+          <ul class="service-features">
+            <li>Technical SEO Audits & Implementation</li>
+            <li>Keyword Research & Content Strategy</li>
+            <li>Editorial Content Production</li>
+            <li>Link Building & Digital PR</li>
+            <li>Local SEO & Reputation Management</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" onclick="toggleService(this)">
+        <div class="service-detail-header">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">04</div>
+            <h3 class="card-title" style="font-size:28px">Social Media & Influencer</h3>
+          </div>
+          <div style="color:var(--gold);font-size:24px;flex-shrink:0">+</div>
+        </div>
+        <div class="service-body">
+          <p class="body" style="margin-bottom:20px">Platform strategy, content production, and creator partnerships that build authentic communities around your brand.</p>
+          <ul class="service-features">
+            <li>Platform Strategy & Account Management</li>
+            <li>Short-form Video Production</li>
+            <li>Influencer & Creator Partnerships</li>
+            <li>Community Building & Moderation</li>
+            <li>Social Commerce Strategy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-detail" onclick="toggleService(this)">
+        <div class="service-detail-header">
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">05</div>
+            <h3 class="card-title" style="font-size:28px">Marketing Automation & CRM</h3>
+          </div>
+          <div style="color:var(--gold);font-size:24px;flex-shrink:0">+</div>
+        </div>
+        <div class="service-body">
+          <p class="body" style="margin-bottom:20px">Revenue systems that work around the clock. Email sequences, CRM setup, and funnel architecture designed to convert leads into loyal customers.</p>
+          <ul class="service-features">
+            <li>CRM Setup & Optimisation (HubSpot, Salesforce)</li>
+            <li>Email Marketing & Automation Sequences</li>
+            <li>Lead Scoring & Nurture Flows</li>
+            <li>Landing Page Strategy & A/B Testing</li>
+            <li>WhatsApp & SMS Marketing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" style="border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="eyebrow reveal">Investment</div>
+    <h2 class="section-title reveal">Transparent<br/><em>pricing.</em></h2>
+    <p class="lead reveal" style="margin-bottom:48px">Retainer-based engagements designed to grow with your ambition. All plans include a dedicated strategist and monthly performance reviews.</p>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="tag" style="margin-bottom:24px">Growth</div>
+        <div class="price"><sup>₹</sup>75,000</div>
+        <div class="price-period">per month</div>
+        <div class="gold-line"></div>
+        <ul class="service-features" style="margin-top:0">
+          <li>2 Service Channels</li>
+          <li>Monthly Strategy Session</li>
+          <li>Bi-weekly Reporting</li>
+          <li>Up to ₹5L Ad Spend</li>
+          <li>Dedicated Account Manager</li>
+        </ul>
+        <button class="btn-outline" style="margin-top:32px;width:100%;justify-content:center" onclick="goTo('contact')">Get Started →</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="tag" style="margin-bottom:24px;border-color:var(--gold);color:var(--gold)">Scale ✦ Popular</div>
+        <div class="price"><sup>₹</sup>1,80,000</div>
+        <div class="price-period">per month</div>
+        <div class="gold-line"></div>
+        <ul class="service-features" style="margin-top:0">
+          <li>4 Service Channels</li>
+          <li>Weekly Strategy Sessions</li>
+          <li>Real-time Dashboard Access</li>
+          <li>Up to ₹20L Ad Spend</li>
+          <li>Senior Strategist + Team</li>
+          <li>Creative Production Included</li>
+        </ul>
+        <button class="btn-gold" style="margin-top:32px;width:100%;justify-content:center" onclick="goTo('contact')">Get Started →</button>
+      </div>
+      <div class="pricing-card">
+        <div class="tag" style="margin-bottom:24px">Enterprise</div>
+        <div class="price" style="font-size:36px">Custom</div>
+        <div class="price-period">bespoke engagement</div>
+        <div class="gold-line"></div>
+        <ul class="service-features" style="margin-top:0">
+          <li>Full-service Integration</li>
+          <li>Embedded Team Model</li>
+          <li>Executive Reporting</li>
+          <li>Unlimited Ad Spend</li>
+          <li>C-Suite Strategy Access</li>
+          <li>Priority SLA</li>
+        </ul>
+        <button class="btn-outline" style="margin-top:32px;width:100%;justify-content:center" onclick="goTo('contact')">Request Proposal →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PAGE: WORK ===================== -->
+<div class="page" id="page-work">
+  <section class="section" style="padding-top:100px">
+    <div class="eyebrow reveal">Portfolio</div>
+    <h1 class="display reveal" style="font-size:clamp(40px,8vw,80px)">Our<br/><em>work.</em></h1>
+    <p class="lead reveal" style="margin-top:24px">Campaigns, brands, and digital experiences built for impact. Each project is a story of strategy, creativity, and results.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px" class="reveal">
+      <button class="tag" style="cursor:pointer;background:var(--gold);color:var(--ink);border-color:var(--gold)" onclick="filterWork('all',this)">All</button>
+      <button class="tag" style="cursor:pointer" onclick="filterWork('brand',this)">Branding</button>
+      <button class="tag" style="cursor:pointer" onclick="filterWork('perf',this)">Performance</button>
+      <button class="tag" style="cursor:pointer" onclick="filterWork('seo',this)">SEO</button>
+      <button class="tag" style="cursor:pointer" onclick="filterWork('social',this)">Social</button>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-item" data-cat="brand perf" onclick="openCase(0)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A160D,#2A2010);color:var(--gold)">AURA</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">Branding</span><span class="tag">Performance</span></div>
+          <h3 class="card-title">Aura Luxury Skincare</h3>
+          <p class="body">Full rebrand + paid media launch across 4 platforms driving ₹12Cr Q1 revenue.</p>
+          <div class="work-result">↑ 840% organic · ₹12Cr Q1 · 4.2× ROAS</div>
+        </div>
+      </div>
+      <div class="work-item" data-cat="seo perf" onclick="openCase(1)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0D1A1A,#102020);color:#5DCAA5">VTX</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">SEO</span><span class="tag">Performance</span></div>
+          <h3 class="card-title">Vertex Technologies B2B</h3>
+          <p class="body">Organic lead generation overhaul turning 300% traffic growth into qualified pipeline.</p>
+          <div class="work-result">↑ 300% traffic · 3× qualified leads · 6 mo</div>
+        </div>
+      </div>
+      <div class="work-item" data-cat="social brand" onclick="openCase(2)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A0D12,#2A1018);color:#ED93B1">SAF</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">Social</span><span class="tag">Branding</span></div>
+          <h3 class="card-title">Saffron & Co. D2C</h3>
+          <p class="body">Creator-led social strategy that built a 200K community in 8 months from scratch.</p>
+          <div class="work-result">200K followers · 8.4% eng rate · ₹4Cr GMV</div>
+        </div>
+      </div>
+      <div class="work-item" data-cat="perf" onclick="openCase(3)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0D1018,#121828);color:#85B7EB">KH</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">Performance</span></div>
+          <h3 class="card-title">Kiran Hospitality Group</h3>
+          <p class="body">Hotel booking campaigns reducing cost-per-booking by 62% while doubling occupancy.</p>
+          <div class="work-result">↓ 62% CPB · 2× occupancy · ₹8Cr revenue</div>
+        </div>
+      </div>
+      <div class="work-item" data-cat="seo brand" onclick="openCase(4)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#1A1508,#2A2210);color:#EF9F27">FOLD</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">SEO</span><span class="tag">Branding</span></div>
+          <h3 class="card-title">Fold Finance App</h3>
+          <p class="body">Content and SEO strategy positioning Fold as India's most trusted personal finance voice.</p>
+          <div class="work-result">1M organic visits/mo · #1 for 40 keywords</div>
+        </div>
+      </div>
+      <div class="work-item" data-cat="social perf" onclick="openCase(5)">
+        <div class="work-thumb" style="background:linear-gradient(135deg,#0E180D,#162214);color:#97C459">TERRA</div>
+        <div class="work-info">
+          <div class="work-cats"><span class="tag">Social</span><span class="tag">Performance</span></div>
+          <h3 class="card-title">Terra Organic Foods</h3>
+          <p class="body">Omnichannel campaign blending Instagram content with Google Shopping for D2C growth.</p>
+          <div class="work-result">↑ 520% D2C revenue · 6.8× ROAS · 18 mo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PAGE: ABOUT ===================== -->
+<div class="page" id="page-about">
+  <section class="section" style="padding-top:100px">
+    <div class="eyebrow reveal">Who we are</div>
+    <h1 class="display reveal" style="font-size:clamp(40px,8vw,80px)">Built on<br/><em>obsession.</em></h1>
+    <p class="lead reveal" style="margin-top:24px;max-width:620px">Nexus was founded on a simple belief: that extraordinary marketing requires equal parts art and science. We're a collective of strategists, creatives, and analysts who refuse to separate the two.</p>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section" style="padding-top:0;border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow">Our mission</div>
+        <h2 class="section-title">To make our<br/><em>clients famous.</em></h2>
+        <p class="body" style="margin-bottom:16px">We exist to help ambitious brands claim the market attention they deserve. Through rigorous strategy, fearless creativity, and an obsession with data, we've helped over 80 companies grow from challengers to category leaders.</p>
+        <p class="body">Founded in Mumbai in 2016, we've grown to a team of 45 specialists across Mumbai, Delhi, and Dubai. Every team member is selected for their ability to combine left-brain logic with right-brain creative instinct.</p>
+      </div>
+      <div class="reveal">
+        <div style="display:grid;gap:2px;background:rgba(201,168,76,0.08)">
+          <div style="background:var(--ink);padding:32px;text-align:center">
+            <div style="font-family:var(--serif);font-size:56px;color:var(--gold);font-weight:300">45+</div>
+            <div style="font-size:12px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Team Members</div>
+          </div>
+          <div style="background:var(--ink);padding:32px;text-align:center">
+            <div style="font-family:var(--serif);font-size:56px;color:var(--gold);font-weight:300">80+</div>
+            <div style="font-size:12px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Clients Served</div>
+          </div>
+          <div style="background:var(--ink);padding:32px;text-align:center">
+            <div style="font-family:var(--serif);font-size:56px;color:var(--gold);font-weight:300">9</div>
+            <div style="font-size:12px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px">Industry Awards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section" style="border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="eyebrow reveal">What drives us</div>
+    <h2 class="section-title reveal">Our<br/><em>values.</em></h2>
+    <div class="values-grid reveal" style="margin-top:48px">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div>
+          <h3 class="card-title">Radical Honesty</h3>
+          <p class="body">We tell clients what they need to hear, not what they want to hear. Honest strategy wins.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div>
+          <h3 class="card-title">Obsessive Craft</h3>
+          <p class="body">Every brief deserves our best thinking. We don't ship work we're not proud of.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div>
+          <h3 class="card-title">Results, Always</h3>
+          <p class="body">Beautiful campaigns that don't perform aren't good campaigns. Revenue is the ultimate creative brief.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">04</div>
+        <div>
+          <h3 class="card-title">Partnership, Not Vendor</h3>
+          <p class="body">We invest in understanding your business as deeply as you do. Your goals become our goals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" style="border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="eyebrow reveal">The people</div>
+    <h2 class="section-title reveal">Meet the<br/><em>team.</em></h2>
+    <div class="team-grid reveal" style="margin-top:48px">
+      <div class="team-card">
+        <div class="team-photo" style="background:linear-gradient(160deg,#1A160D,#0A0A08)">A</div>
+        <div class="team-info">
+          <div class="team-role">Founder & CEO</div>
+          <h3 class="card-title" style="font-size:20px;margin-top:4px">Arjun Kapoor</h3>
+          <p class="body">12 years in performance marketing. Ex-Google India. Built campaigns for Unilever, Zomato, and 70+ more.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background:linear-gradient(160deg,#1A0D12,#0A0A08)">S</div>
+        <div class="team-info">
+          <div class="team-role">Chief Creative Officer</div>
+          <h3 class="card-title" style="font-size:20px;margin-top:4px">Sanya Rao</h3>
+          <p class="body">Former Creative Director at Ogilvy Mumbai. Cannes Lions finalist 2022. Brand identity specialist.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background:linear-gradient(160deg,#0D1A1A,#0A0A08)">R</div>
+        <div class="team-info">
+          <div class="team-role">Head of Strategy</div>
+          <h3 class="card-title" style="font-size:20px;margin-top:4px">Rohan Desai</h3>
+          <p class="body">Data science background from IIT Bombay. Architects growth systems that scale from ₹10L to ₹100Cr.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background:linear-gradient(160deg,#1A1508,#0A0A08)">P</div>
+        <div class="team-info">
+          <div class="team-role">Head of Content</div>
+          <h3 class="card-title" style="font-size:20px;margin-top:4px">Pooja Menon</h3>
+          <p class="body">Editorial director with 8 years creating content that ranks, converts, and builds lasting brand authority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section" style="border-top:1px solid rgba(201,168,76,0.08)">
+    <div class="eyebrow reveal">Our journey</div>
+    <h2 class="section-title reveal" style="margin-bottom:48px">A decade of<br/><em>milestones.</em></h2>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-year">2016</div>
+        <h3 class="card-title">Founded in Mumbai</h3>
+        <p class="body">Started as a 4-person performance marketing consultancy from a Bandra co-working space.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2018</div>
+        <h3 class="card-title">First ₹100Cr Campaign</h3>
+        <p class="body">Managed our first ₹100Cr annual ad spend account. Team grew to 15 specialists.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <h3 class="card-title">Expanded to Brand Services</h3>
+        <p class="body">Launched brand strategy and creative divisions. Won 3 industry awards in the first year.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022</div>
+        <h3 class="card-title">Dubai Office Opens</h3>
+        <p class="body">International expansion serving MENA clients. Crossed 50 active clients and ₹25Cr annual revenue.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024</div>
+        <h3 class="card-title">Agency of the Year</h3>
+        <p class="body">Named India's Digital Agency of the Year at the Marketing Excellence Awards. 45-person team. 80+ clients.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PAGE: CONTACT ===================== -->
+<div class="page" id="page-contact">
+  <section class="section" style="padding-top:100px">
+    <div class="eyebrow reveal">Get in touch</div>
+    <h1 class="display reveal" style="font-size:clamp(40px,8vw,80px)">Let's<br/><em>talk.</em></h1>
+    <p class="lead reveal" style="margin-top:24px">Every great campaign starts with a conversation. Tell us about your ambitions and we'll tell you how we can help achieve them.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="contact-split">
+      <!-- FORM -->
+      <div class="reveal">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Priya Sharma"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company</label>
+          <input class="form-input" type="text" placeholder="Acme Corp"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="priya@acme.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (Optional)</label>
+          <input class="form-input" type="tel" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Interested In</label>
+          <select class="form-select form-input">
+            <option>Performance Marketing</option>
+            <option>Brand Strategy</option>
+            <option>SEO & Content</option>
+            <option>Social Media</option>
+            <option>Marketing Automation</option>
+            <option>Full-Service Retainer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monthly Budget</label>
+          <select class="form-select form-input">
+            <option>₹50,000 – ₹1,00,000</option>
+            <option>₹1,00,000 – ₹3,00,000</option>
+            <option>₹3,00,000 – ₹10,00,000</option>
+            <option>₹10,00,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell Us About Your Goals</label>
+          <textarea class="form-input form-textarea" placeholder="Share your challenges, ambitions, or anything that helps us understand your business..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%;justify-content:center;padding:18px" onclick="submitForm()">Send Message →</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;text-align:center">We respond within 24 hours. No spam, ever.</p>
+      </div>
+
+      <!-- INFO -->
+      <div class="reveal">
+        <div style="background:rgba(201,168,76,0.03);border:1px solid rgba(201,168,76,0.1);padding:40px;margin-bottom:32px">
+          <div class="eyebrow" style="margin-bottom:20px">Direct contact</div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉</div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Email</div>
+              <div style="color:var(--cream)">hello@nexus.co</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">☎</div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Phone</div>
+              <div style="color:var(--cream)">+91 22 4950 1100</div>
+            </div>
+          </div>
+          <div class="contact-info-item" style="border:none">
+            <div class="contact-info-icon">◉</div>
+            <div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Offices</div>
+              <div style="color:var(--cream)">Mumbai · Delhi · Dubai</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(201,168,76,0.03);border:1px solid rgba(201,168,76,0.1);padding:40px;margin-bottom:32px">
+          <div class="eyebrow" style="margin-bottom:20px">Mumbai HQ</div>
+          <p class="body">14th Floor, One BKC,<br/>Bandra Kurla Complex,<br/>Mumbai 400 051</p>
+          <div style="margin-top:16px">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Working Hours</div>
+            <div style="font-size:14px;color:var(--cream)">Mon–Fri, 9:00am – 7:00pm IST</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(201,168,76,0.03);border:1px solid rgba(201,168,76,0.1);padding:40px">
+          <div class="eyebrow" style="margin-bottom:16px">What happens next?</div>
+          <div class="process-list" style="counter-reset:proc">
+            <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(201,168,76,0.06)">
+              <div style="font-family:var(--mono);font-size:11px;color:var(--gold);width:24px;flex-shrink:0">01</div>
+              <p class="body" style="font-size:14px">We review your brief within 24 hours</p>
+            </div>
+            <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(201,168,76,0.06)">
+              <div style="font-family:var(--mono);font-size:11px;color:var(--gold);width:24px;flex-shrink:0">02</div>
+              <p class="body" style="font-size:14px">Discovery call to understand your business</p>
+            </div>
+            <div style="display:flex;gap:16px;padding:12px 0">
+              <div style="font-family:var(--mono);font-size:11px;color:var(--gold);width:24px;flex-shrink:0">03</div>
+              <p class="body" style="font-size:14px">Custom proposal with strategy & investment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">NEXUS.CO</div>
+        <p class="body" style="max-width:260px">Digital marketing for brands that demand the best. Mumbai · Delhi · Dubai.</p>
+        <div style="display:flex;gap:12px;margin-top:24px">
+          <div style="width:36px;height:36px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:14px">in</div>
+          <div style="width:36px;height:36px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:14px">ig</div>
+          <div style="width:36px;height:36px;border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:14px">tw</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px">Services</div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="goTo('services')">Performance Marketing</button>
+          <button class="footer-link" onclick="goTo('services')">Brand Strategy</button>
+          <button class="footer-link" onclick="goTo('services')">SEO & Content</button>
+          <button class="footer-link" onclick="goTo('services')">Social Media</button>
+          <button class="footer-link" onclick="goTo('services')">Automation</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px">Company</div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="goTo('about')">About Us</button>
+          <button class="footer-link" onclick="goTo('work')">Our Work</button>
+          <button class="footer-link" onclick="goTo('about')">The Team</button>
+          <button class="footer-link" onclick="goTo('contact')">Careers</button>
+          <button class="footer-link" onclick="goTo('contact')">Press</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px">Contact</div>
+        <div class="footer-links">
+          <button class="footer-link" onclick="goTo('contact')">hello@nexus.co</button>
+          <button class="footer-link">+91 22 4950 1100</button>
+          <button class="footer-link">14th Floor, One BKC</button>
+          <button class="footer-link">Mumbai 400 051</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Nexus Digital Marketing. All rights reserved.</div>
+      <div style="display:flex;gap:24px">
+        <button class="footer-link" style="font-size:12px">Privacy Policy</button>
+        <button class="footer-link" style="font-size:12px">Terms of Service</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CASE STUDY MODAL -->
+<div class="modal-overlay" id="caseModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCase()">✕</button>
+    <div id="caseContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--gold);color:var(--ink);padding:16px 24px;font-weight:500;font-size:14px;z-index:3000;opacity:0;transition:opacity 0.3s;pointer-events:none;max-width:280px"></div>
+
+<script>
+// ── ROUTING ──────────────────────────────────────────────
+const pages=['home','services','work','about','contact'];
+function goTo(id){
+  pages.forEach(p=>{
+    document.getElementById('page-'+p).classList.remove('active');
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  });
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link, .drawer-link').forEach(l=>{
+    if(l.textContent.toLowerCase().includes(id)||
+      (id==='home'&&l.textContent.toLowerCase()==='home'))
+      l.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initReveal,100);
+}
+
+// ── DRAWER ────────────────────────────────────────────────
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function navTo(id){closeDrawer();setTimeout(()=>goTo(id),300)}
+
+// ── REVEAL ON SCROLL ──────────────────────────────────────
+function initReveal(){
+  const els=document.querySelectorAll('#page-'+currentPage()+' .reveal:not(.visible)');
+  const obs=new IntersectionObserver(ents=>{
+    ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+}
+function currentPage(){
+  for(const p of pages){if(document.getElementById('page-'+p).classList.contains('active'))return p;}
+  return 'home';
+}
+document.addEventListener('scroll',()=>{initReveal()},{passive:true});
+
+// ── SERVICE ACCORDION ─────────────────────────────────────
+function toggleService(el){
+  const body=el.querySelector('.service-body');
+  const icon=el.querySelector('.service-detail-header div:last-child');
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.service-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.service-detail-header div:last-child').forEach(i=>i.textContent='+');
+  if(!isOpen){body.classList.add('open');icon.textContent='–';}
+}
+
+// ── WORK FILTER ───────────────────────────────────────────
+function filterWork(cat,btn){
+  document.querySelectorAll('#page-work .work-grid .work-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat.includes(cat)){
+      item.style.display='';
+    } else {
+      item.style.display='none';
+    }
+  });
+  document.querySelectorAll('#page-work .tag[onclick]').forEach(t=>{
+    t.style.background='';t.style.color='';t.style.borderColor='';
+  });
+  btn.style.background='var(--gold)';btn.style.color='var(--ink)';btn.style.borderColor='var(--gold)';
+}
+
+// ── CASE STUDIES ──────────────────────────────────────────
+const cases=[
+  {title:'Aura Luxury Skincare',cat:'Branding · Performance',client:'Aura Beauty India',duration:'8 months',result:'₹12Cr Q1 Revenue · 4.2× ROAS · 840% organic growth',challenge:'Aura had premium products with zero digital presence and a commoditized brand perception. They needed to go from invisible to iconic in 12 months.',approach:'We led a full brand repositioning — new visual identity, luxury storytelling, and a multi-platform launch spanning Meta, Google, and influencer seeding with 60+ creators.',outcome:'Q1 post-launch revenues hit ₹12 crore, beating targets by 240%. Organic reach grew 840% through a content strategy that positioned Aura as the editorial voice for conscious luxury skincare.'},
+  {title:'Vertex Technologies B2B',cat:'SEO · Performance',client:'Vertex Technologies',duration:'6 months',result:'300% traffic · 3× qualified leads',challenge:'High-quality product, near-zero inbound leads. Sales team spending 80% of time on cold outreach with a 2% conversion rate.',approach:'Complete SEO overhaul targeting high-intent B2B search queries. Produced 40 authoritative pillar articles and rebuilt the conversion architecture of the website.',outcome:'Organic traffic grew 300% in 6 months. Inbound qualified leads tripled, reducing the sales team\'s reliance on cold outreach and cutting CAC by 45%.'},
+  {title:'Saffron & Co. D2C',cat:'Social · Branding',client:'Saffron & Co.',duration:'8 months',result:'200K followers · 8.4% eng rate · ₹4Cr GMV',challenge:'D2C food brand with excellent products but no social presence or digital story. Needed community, not just an audience.',approach:'Creator-first strategy with 25 micro-influencers producing authentic content. We built a visual language and content calendar that made every post shoppable and shareable.',outcome:'Built a 200,000-strong community with an industry-leading 8.4% engagement rate. Social commerce drove ₹4 crore in GMV within 8 months.'},
+  {title:'Kiran Hospitality Group',cat:'Performance',client:'Kiran Hotels',duration:'12 months',result:'↓ 62% cost-per-booking · 2× occupancy',challenge:'Legacy hotel chain with an outdated booking funnel, high CPB, and over-reliance on OTA commissions eating into margins.',approach:'Rebuilt the direct booking funnel from scratch. Implemented Google Hotel Ads, Demand Gen campaigns, and a retargeting architecture that recovered 40% of abandoned sessions.',outcome:'Cost per direct booking dropped 62%. Occupancy doubled year-on-year. OTA dependency reduced from 75% to 38% of bookings, dramatically improving RevPAR.'},
+  {title:'Fold Finance App',cat:'SEO · Branding',client:'Fold',duration:'18 months',result:'1M organic visits/mo · #1 for 40 keywords',challenge:'Crowded fintech space with established players dominating search. Fold needed organic authority to reduce paid acquisition costs.',approach:'Long-form content strategy targeting financial education queries. 60 pillar articles, 200+ supporting posts, and a link-building campaign earning coverage in major financial publications.',outcome:'1 million organic monthly visits. Ranked #1 for 40 high-value keywords. Organic became the #1 acquisition channel, reducing blended CAC by 58%.'},
+  {title:'Terra Organic Foods',cat:'Social · Performance',client:'Terra Organics',duration:'18 months',result:'↑ 520% D2C revenue · 6.8× ROAS',challenge:'Strong retail presence but D2C channel virtually non-existent. CEO wanted to capture more margin by owning the customer relationship directly.',approach:'Omnichannel build: Instagram content engine driving top-of-funnel awareness, Google Shopping capturing high-intent search, and email automation converting subscribers into repeat buyers.',outcome:'D2C revenue grew 520% in 18 months. Blended ROAS across channels reached 6.8×. Email alone generates ₹80L/month in recurring revenue.'}
+];
+function openCase(i){
+  const c=cases[i];
+  document.getElementById('caseContent').innerHTML=`
+    <div class="eyebrow" style="margin-bottom:16px">${c.cat}</div>
+    <h2 style="font-family:var(--serif);font-size:32px;font-weight:300;color:var(--cream);margin-bottom:8px">${c.title}</h2>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px;font-size:13px">
+      <div><span style="color:var(--muted)">Client: </span><span style="color:var(--cream)">${c.client}</span></div>
+      <div><span style="color:var(--muted)">Duration: </span><span style="color:var(--cream)">${c.duration}</span></div>
+    </div>
+    <div style="background:rgba(201,168,76,0.06);border-left:3px solid var(--gold);padding:16px 20px;margin-bottom:32px;font-family:var(--serif);font-size:18px;font-style:italic;color:var(--cream)">${c.result}</div>
+    <div style="margin-bottom:24px"><div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">THE CHALLENGE</div><p class="body">${c.challenge}</p></div>
+    <div style="margin-bottom:24px"><div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">OUR APPROACH</div><p class="body">${c.approach}</p></div>
+    <div style="margin-bottom:32px"><div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.2em;margin-bottom:8px">THE OUTCOME</div><p class="body">${c.outcome}</p></div>
+    <button class="btn-gold" onclick="closeCase();goTo('contact')" style="width:100%;justify-content:center">Start a Similar Project →</button>
+  `;
+  document.getElementById('caseModal').classList.add('show');
+}
+function closeCase(){document.getElementById('caseModal').classList.remove('show')}
+
+// ── FORM SUBMIT ───────────────────────────────────────────
+function submitForm(){
+  const t=document.getElementById('toast');
+  t.textContent='✓ Message sent! We\'ll respond within 24 hours.';
+  t.style.opacity='1';
+  setTimeout(()=>t.style.opacity='0',4000);
+}
+
+// ── INIT ──────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  initReveal();
+  // Stat fills animate on load for the home page
+  setTimeout(()=>{
+    document.querySelectorAll('.stat-fill').forEach(el=>{
+      const w=el.style.width;el.style.width='0%';
+      setTimeout(()=>el.style.width=w,100);
+    });
+  },500);
+});
+</script>
+</body>
+</html>
